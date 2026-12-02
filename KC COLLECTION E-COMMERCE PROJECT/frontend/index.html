@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KC Collection - Family Wear Showroom</title>
+
+  <!-- Google Fonts: Luxury Serif for Headings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
+
+  <!-- Connect external stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Sticky Announcement Bar (Demonstrates position: sticky & display: block) -->
+  <div class="announcement-bar">
+    Complimentary Showroom Fitting & Personal Styling Available Daily
+  </div>
+
+  <!-- Store Navigation Header (Demonstrates Flexbox Header Alignment) -->
+  <header class="store-header">
+    <div class="brand-logo">KC Collection</div>
+    <nav class="store-nav">
+      <a href="#men" class="nav-link">Men</a>
+      <a href="#women" class="nav-link">Women</a>
+      <a href="#kids" class="nav-link">Kids</a>
+      <a href="#contact" class="nav-link nav-highlight">Visit Showroom</a>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="page-container">
+
+    <!-- Main Storefront Headline -->
+    <h1>KC Collection</h1>
+
+    <!-- Showroom Description -->
+    <p>
+      Welcome to KC Collection, your <em>premier family wear showroom</em>.
+      We bring you the finest quality clothing for men, women, and kids under one roof.
+    </p>
+
+    <!-- Categories Section -->
+    <h2>Our Collections</h2>
+    <ul class="category-list">
+      <!-- Absolute Badge (Demonstrates position: absolute inside position: relative) -->
+      <span class="badge-featured">Showroom Highlight</span>
+      <li class="category-item">Men's Wear</li>
+      <li class="category-item featured-item">Women's Wear</li>
+      <li class="category-item">Kids' Wear</li>
+    </ul>
+
+    <!-- Action Row Container (Demonstrates Flexbox Button & Note Alignment) -->
+    <div class="action-row">
+      <button id="btn-explore">Explore Collection</button>
+      <span class="action-note">📍 Complimentary fitting sessions available in-store</span>
+    </div>
+
+    <!-- ====================================================================
+           CSS GRID DEMONSTRATION 1: Featured Products Grid
+           Demonstrates: display: grid, grid-template-columns, fr, minmax, auto-fit,
+                         gap, grid-column, and grid-row spanning.
+           ==================================================================== -->
+    <section class="products-section">
+      <h2>Featured Showroom Arrivals</h2>
+
+      <div class="product-grid">
+        <!-- Featured Hero Item (Spans 2 columns on desktop) -->
+        <article class="product-card featured-product">
+          <span class="product-badge">Exclusive Bridal Edition</span>
+          <div class="product-visual">
+            <span class="visual-text">Royal Heritage Silk Sherwani</span>
+          </div>
+          <div class="product-content">
+            <span class="product-meta">Men's Wedding Couture</span>
+            <h3 class="product-name">Hand-Embroidered Zardozi Sherwani</h3>
+            <p class="product-desc">Pure raw silk woven with antique gold zardozi embroidery and semi-precious stone
+              accents.</p>
+            <div class="product-bottom">
+              <span class="product-price">₹18,499</span>
+              <span class="product-tag">In Showroom</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Standard Product Card 1 -->
+        <article class="product-card">
+          <div class="product-visual">
+            <span class="visual-text">Banarasi Katan Silk Saree</span>
+          </div>
+          <div class="product-content">
+            <span class="product-meta">Women's Ethnic</span>
+            <h3 class="product-name">Crimson Red Katan Silk Saree</h3>
+            <div class="product-bottom">
+              <span class="product-price">₹8,999</span>
+              <span class="product-tag">Bestseller</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Standard Product Card 2 -->
+        <article class="product-card">
+          <div class="product-visual">
+            <span class="visual-text">Georgette Anarkali Set</span>
+          </div>
+          <div class="product-content">
+            <span class="product-meta">Women's Festive</span>
+            <h3 class="product-name">Floor-Length Embroidered Anarkali</h3>
+            <div class="product-bottom">
+              <span class="product-price">₹7,299</span>
+              <span class="product-tag">New Arrival</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Standard Product Card 3 -->
+        <article class="product-card">
+          <div class="product-visual">
+            <span class="visual-text">Boys' Brocade Kurta Set</span>
+          </div>
+          <div class="product-content">
+            <span class="product-meta">Kids' Festive</span>
+            <h3 class="product-name">Royal Blue Brocade Kurta Pyjama</h3>
+            <div class="product-bottom">
+              <span class="product-price">₹3,499</span>
+              <span class="product-tag">Trending</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Standard Product Card 4 -->
+        <article class="product-card">
+          <div class="product-visual">
+            <span class="visual-text">Girls' Lehenga Choli</span>
+          </div>
+          <div class="product-content">
+            <span class="product-meta">Kids' Ethnic</span>
+            <h3 class="product-name">Festive Floral Silk Lehenga Choli</h3>
+            <div class="product-bottom">
+              <span class="product-price">₹4,199</span>
+              <span class="product-tag">New</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+      <!-- ====================================================================
+           CSS GRID DEMONSTRATION 1: Featured Products Grid
+           Demonstrates: display: grid, grid-template-columns, fr, minmax, auto-fit,
+                         gap, grid-column, and grid-row spanning.
+           ==================================================================== -->
+      <section class="products-section">
+        <h2>Featured Showroom Arrivals</h2>
+        
+        <div class="product-grid">
+          <!-- Featured Hero Item (Spans 2 columns on desktop) -->
+          <article class="product-card featured-product">
+            <span class="product-badge">Exclusive Bridal Edition</span>
+            <div class="product-visual">
+              <span class="visual-text">Royal Heritage Silk Sherwani</span>
+            </div>
+            <div class="product-content">
+              <span class="product-meta">Men's Wedding Couture</span>
+              <h3 class="product-name">Hand-Embroidered Zardozi Sherwani</h3>
+              <p class="product-desc">Pure raw silk woven with antique gold zardozi embroidery and semi-precious stone accents.</p>
+              <div class="product-bottom">
+                <span class="product-price">₹18,499</span>
+                <span class="product-tag">In Showroom</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Standard Product Card 1 -->
+          <article class="product-card">
+            <div class="product-visual">
+              <span class="visual-text">Banarasi Katan Silk Saree</span>
+            </div>
+            <div class="product-content">
+              <span class="product-meta">Women's Ethnic</span>
+              <h3 class="product-name">Crimson Red Katan Silk Saree</h3>
+              <div class="product-bottom">
+                <span class="product-price">₹8,999</span>
+                <span class="product-tag">Bestseller</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Standard Product Card 2 -->
+          <article class="product-card">
+            <div class="product-visual">
+              <span class="visual-text">Georgette Anarkali Set</span>
+            </div>
+            <div class="product-content">
+              <span class="product-meta">Women's Festive</span>
+              <h3 class="product-name">Floor-Length Embroidered Anarkali</h3>
+              <div class="product-bottom">
+                <span class="product-price">₹7,299</span>
+                <span class="product-tag">New Arrival</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Standard Product Card 3 -->
+          <article class="product-card">
+            <div class="product-visual">
+              <span class="visual-text">Boys' Brocade Kurta Set</span>
+            </div>
+            <div class="product-content">
+              <span class="product-meta">Kids' Festive</span>
+              <h3 class="product-name">Royal Blue Brocade Kurta Pyjama</h3>
+              <div class="product-bottom">
+                <span class="product-price">₹3,499</span>
+                <span class="product-tag">Trending</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Standard Product Card 4 -->
+          <article class="product-card">
+            <div class="product-visual">
+              <span class="visual-text">Girls' Lehenga Choli</span>
+            </div>
+            <div class="product-content">
+              <span class="product-meta">Kids' Ethnic</span>
+              <h3 class="product-name">Festive Floral Silk Lehenga Choli</h3>
+              <div class="product-bottom">
+                <span class="product-price">₹4,199</span>
+                <span class="product-tag">New</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CSS GRID DEMONSTRATION 2: Service Matrix (Demonstrates auto-fill)
+           ==================================================================== -->
+      <section class="services-section">
+        <h2>Showroom VIP Services</h2>
+        <div class="services-grid">
+          <div class="service-tile">
+            <span class="service-icon">📐</span>
+            <span class="service-title">Custom Master Tailoring</span>
+          </div>
+          <div class="service-tile">
+            <span class="service-icon">☕</span>
+            <span class="service-title">Private Lounge Fitting</span>
+          </div>
+          <div class="service-tile">
+            <span class="service-icon">✨</span>
+            <span class="service-title">Fabric Purity Guarantee</span>
+          </div>
+          <div class="service-tile">
+            <span class="service-icon">📦</span>
+            <span class="service-title">Worldwide Doorstep Delivery</span>
+          </div>
+        </div>
+      </section>
+
+    <!-- ====================================================================
+           CSS GRID DEMONSTRATION 2: Service Matrix (Demonstrates auto-fill)
+           ==================================================================== -->
+    <section class="services-section">
+      <h2>Showroom VIP Services</h2>
+      <div class="services-grid">
+        <div class="service-tile">
+          <span class="service-icon">📐</span>
+          <span class="service-title">Custom Master Tailoring</span>
+        </div>
+        <div class="service-tile">
+          <span class="service-icon">☕</span>
+          <span class="service-title">Private Lounge Fitting</span>
+        </div>
+        <div class="service-tile">
+          <span class="service-icon">✨</span>
+          <span class="service-title">Fabric Purity Guarantee</span>
+        </div>
+        <div class="service-tile">
+          <span class="service-icon">📦</span>
+          <span class="service-title">Worldwide Doorstep Delivery</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hidden Announcement (Demonstrates display: none) -->
+    <div class="hidden-notice">
+      Seasonal catalog update in progress.
+    </div>
+
+    <!-- Showroom Feature Strip (Demonstrates Flexbox Space Distribution) -->
+    <footer class="showroom-features">
+      <div class="feature-card">✨ 100% Genuine Fabrics</div>
+      <div class="feature-card">✂️ Custom Fitting Services</div>
+      <div class="feature-card">👨‍👩‍👧 Complete Family Apparel</div>
+    </footer>
+
+  </main>
+
+  <!-- Floating Showroom Status (Demonstrates position: fixed) -->
+  <div class="floating-status">
+    Showroom Open: 10 AM – 10 PM
+  </div>
+
+</body>
+
+</html>

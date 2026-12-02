@@ -1,0 +1,592 @@
+/* ==========================================================================
+   KC COLLECTION - FOUNDATIONAL STYLESHEET
+   Step 2.2.7: CSS Grid Fundamentals Implementation
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Brand Palette & Typography Variables
+   --------------------------------------------------------------------------
+*/
+:root {
+  /* Brand Color Tokens */
+  --color-black: #171717;       /* Deep luxury black */
+  --color-gold: #B98945;        /* Elegant metallic gold */
+  --color-gold-dark: #986F34;   /* Deeper gold for borders/shadows */
+  --color-gold-light: #FAF6EE;  /* Subtle tinted gold background */
+  --color-cream: #F7F4EF;       /* Soft, warm canvas cream */
+  --color-white: #FFFFFF;       /* Pure white container surface */
+  --color-border: #E8E2D8;      /* Subtle card border outline */
+
+  /* Typography Stacks */
+  --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   2. Universal Box-Sizing Reset
+   --------------------------------------------------------------------------
+*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   3. Body Canvas & Page Container
+   --------------------------------------------------------------------------
+*/
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.7;
+  text-align: left;
+  color: var(--color-black);
+  background-color: var(--color-cream);
+  position: static;
+}
+
+.page-container {
+  padding: 2rem 1.5rem 4rem 1.5rem;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   HEADER & ANNOUNCEMENT BAR (Preserved from Previous Milestones)
+   ========================================================================== */
+.announcement-bar {
+  display: block;
+  width: 100%;
+  padding: 0.65rem 1rem;
+  background-color: var(--color-black);
+  color: var(--color-gold);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--color-gold);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.store-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 2px 8px rgba(23, 23, 23, 0.03);
+}
+
+.brand-logo {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-gold);
+  text-transform: uppercase;
+}
+
+.store-nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.nav-link {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-black);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--color-gold);
+}
+
+.nav-highlight {
+  color: var(--color-gold);
+  font-weight: 600;
+  border-bottom: 1px solid var(--color-gold);
+  padding-bottom: 2px;
+}
+
+/* ==========================================================================
+   HEADINGS & CORE TEXT
+   ========================================================================== */
+h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--color-gold);
+}
+
+p {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+  color: var(--color-black);
+  max-width: 620px;
+  margin-top: 0;
+  margin-bottom: 2rem;
+}
+
+p em {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--color-gold);
+}
+
+h2 {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
+  color: var(--color-black);
+  margin-top: 2.5rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--color-gold);
+}
+
+/* ==========================================================================
+   FLEXBOX CATEGORY LIST (Preserved from Step 2.2.6)
+   ========================================================================== */
+.category-list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: stretch;
+  justify-content: flex-start;
+  list-style: none;
+  position: relative;
+  background-color: var(--color-white);
+  padding: 1.75rem 1.25rem 1.25rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-left: 5px solid var(--color-gold);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(23, 23, 23, 0.04);
+  max-width: 650px;
+  margin-top: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.badge-featured {
+  position: absolute;
+  top: -12px;
+  right: 18px;
+  z-index: 10;
+  background-color: var(--color-gold);
+  color: var(--color-white);
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 6px rgba(185, 137, 69, 0.35);
+}
+
+.category-item {
+  flex: 1 1 140px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.25rem 1rem;
+  background-color: var(--color-cream);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: capitalize;
+  color: var(--color-black);
+  text-align: center;
+  min-height: 70px;
+}
+
+.featured-item {
+  align-self: center;
+  border-color: var(--color-gold);
+  background-color: var(--color-gold-light);
+  box-shadow: 0 2px 8px rgba(185, 137, 69, 0.15);
+}
+
+.action-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+#btn-explore {
+  display: inline-block;
+  min-width: 180px;
+  padding: 0.85rem 1.85rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  border: 1px solid var(--color-gold);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.action-note {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: #555555;
+  font-weight: 500;
+  flex-grow: 1;
+}
+
+/* ==========================================================================
+   CSS GRID IMPLEMENTATION
+   Step 2.2.7: CSS Grid Fundamentals & 2D Layouts
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   GRID DEMONSTRATION 1: Product Showcase Grid (.product-grid)
+   Properties Demonstrated:
+   1. display: grid
+   2. grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))
+      - repeat(): compact syntax repeating a pattern
+      - auto-fit: stretches columns to fit available width without empty slots
+      - minmax(240px, 1fr): minimum 240px wide, expanding up to 1 fraction (1fr)
+   3. grid-template-rows: auto (rows size dynamically to match item content)
+   4. column-gap & row-gap + gap shorthand
+   -------------------------------------------------------------------------- */
+.product-grid {
+  display: grid;
+
+  /* 2. Fractional Units & Responsive Columns */
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+
+  /* 3. Row Dimensions */
+  grid-template-rows: auto;
+
+  /* 6, 7, 8. Explicit Grid Gaps + Shorthand */
+  column-gap: 1.5rem;             /* Horizontal gap between grid columns */
+  row-gap: 1.75rem;              /* Vertical gap between grid rows */
+  gap: 1.75rem 1.5rem;           /* Shorthand: row-gap column-gap */
+
+  margin-top: 1.5rem;
+  margin-bottom: 3.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Grid Items: .product-card
+   Notice the beautiful synergy:
+   - CSS Grid handles the 2D layout of all cards on the page.
+   - CSS Flexbox handles the 1D vertical stacking inside each individual card!
+   -------------------------------------------------------------------------- */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  position: relative;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(23, 23, 23, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(23, 23, 23, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   GRID DEMONSTRATION: grid-column & grid-row Spanning
+   Element: .featured-product
+   Properties Demonstrated:
+   - grid-column: span 2 (Hero item spans across 2 grid columns on desktop)
+   - grid-row: span 1
+   -------------------------------------------------------------------------- */
+.featured-product {
+  grid-column: span 2;            /* Spans across 2 columns for visual dominance */
+  border-top: 4px solid var(--color-gold);
+  background-color: var(--color-gold-light);
+}
+
+.product-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 5;
+  background-color: var(--color-gold);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.75rem;
+  border-radius: 4px;
+}
+
+.product-visual {
+  height: 160px;
+  background-color: #EFECE5;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.featured-product .product-visual {
+  height: 200px;
+  background-color: #E8E1D1;
+}
+
+.visual-text {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-black);
+  text-align: center;
+}
+
+.product-content {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.product-meta {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-gold);
+  margin-bottom: 0.35rem;
+}
+
+.product-name {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-black);
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.product-desc {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #444444;
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.product-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;               /* Pushes price bar to bottom of card */
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--color-border);
+}
+
+.product-price {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-black);
+}
+
+.product-tag {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-gold-dark);
+  background-color: var(--color-cream);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   GRID DEMONSTRATION 2: Service Matrix (.services-grid)
+   Property Demonstrated:
+   - auto-fill vs. auto-fit:
+     auto-fill creates empty implicit column tracks even if there aren't enough
+     items, whereas auto-fit collapses empty tracks and stretches filled ones.
+   -------------------------------------------------------------------------- */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+  margin-bottom: 3rem;
+}
+
+.service-tile {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1.25rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  box-shadow: 0 2px 8px rgba(23, 23, 23, 0.03);
+}
+
+.service-icon {
+  font-size: 1.5rem;
+}
+
+.service-title {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-black);
+}
+
+/* ==========================================================================
+   SHOWROOM FEATURES FOOTER & FLOATING STATUS
+   ========================================================================== */
+.showroom-features {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.5rem;
+  background-color: var(--color-white);
+  border-top: 1px solid var(--color-border);
+  border-radius: 8px;
+  margin-top: 3rem;
+  box-shadow: 0 2px 10px rgba(23, 23, 23, 0.03);
+}
+
+.feature-card {
+  flex: 1 1 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: var(--color-cream);
+  border-radius: 6px;
+  border-left: 3px solid var(--color-gold);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-black);
+  text-align: center;
+}
+
+.hidden-notice {
+  display: none;
+}
+
+.floating-status {
+  display: inline-block;
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 90;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  border: 1px solid var(--color-gold);
+  border-radius: 20px;
+  padding: 0.5rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (TABLET & MOBILE BREAKPOINTS)
+   ========================================================================== */
+
+/* Tablet Viewport (<= 860px) */
+@media (max-width: 860px) {
+  .featured-product {
+    grid-column: span 1;          /* Collapse 2-column span back to 1 column */
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+/* Mobile Viewport (<= 600px) */
+@media (max-width: 600px) {
+  .store-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;   /* Single full-width product stream on phones */
+    gap: 1.25rem;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;   /* Single column for service tiles */
+  }
+
+  .action-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #btn-explore {
+    width: 100%;
+  }
+
+  .floating-status {
+    bottom: 1rem;
+    right: 1rem;
+    font-size: 0.7rem;
+    padding: 0.4rem 0.8rem;
+  }
+}
